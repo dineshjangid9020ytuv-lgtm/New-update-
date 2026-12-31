@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bhakti Naam Jap</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4E3;--surf:#FFFBF3;--surf2:#FBE6C8;--tx:#3B2412;--mut:#7d5a3c;--bd:#EBCDA0;--p:#E8761A;--p2:#C85F0B;--onp:#fff;--bead:#e4c9a0;--beadon:#000;--bad:#b3261e;--sh:0 4px 18px rgba(0,0,0,.12);--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Noto Sans Devanagari',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;transition:background .3s,color .3s}
+h1,h2,h3{font-family:'Cormorant Garamond','Noto Sans Devanagari',serif;margin:.3em 0}
+a{color:var(--p2)}
+header{position:sticky;top:0;z-index:30;background:var(--surf);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:6px;padding:8px 12px}
+.logo{font-weight:700;font-size:1.2rem;color:var(--p2);cursor:pointer;display:flex;align-items:center;gap:6px;margin-right:auto;white-space:nowrap}
+.tnav{display:none;gap:4px}
+.tnav button,.bnav button{background:none;border:0;color:var(--mut);font-family:inherit;cursor:pointer;border-radius:10px}
+.tnav button{padding:8px 12px;font-size:.95rem}
+.tnav button.on,.bnav button.on{color:var(--p2);background:var(--surf2);font-weight:700}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surf);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+.bnav button{padding:6px 4px;font-size:.72rem;min-width:56px;min-height:48px;line-height:1.2}
+.bnav button span{display:block;font-size:1.25rem}
+@media(min-width:820px){.tnav{display:flex}.bnav{display:none}main{padding-bottom:30px!important}}
+.ib{border:1px solid var(--bd);background:var(--surf2);color:var(--tx);border-radius:999px;min-width:42px;height:42px;cursor:pointer;font-size:1rem;padding:0 12px;font-family:inherit}
+.btn{background:var(--p);color:var(--onp);border:0;border-radius:12px;padding:12px 18px;font-weight:600;font-family:inherit;font-size:1rem;cursor:pointer;min-height:44px;transition:transform .1s,filter .2s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.96)}
+.btn.sec{background:var(--surf2);color:var(--tx);border:1px solid var(--bd)}.btn.dng{background:var(--bad);color:#fff}.btn.sm{padding:8px 12px;min-height:38px;font-size:.9rem}
+.btn.on{outline:3px solid var(--p2);outline-offset:1px}
+input[type=text],input[type=number],input[type=email],input[type=search],select{font-family:inherit;font-size:1rem;padding:11px;border-radius:12px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);max-width:100%;min-height:44px}
+main{max-width:980px;margin:0 auto;padding:12px 14px 96px}
+.view{display:none;animation:in .3s}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--surf2);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--p2)}.stat small{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.bar{height:10px;background:var(--surf2);border-radius:99px;overflow:hidden;border:1px solid var(--bd)}.bar i{display:block;height:100%;background:var(--p);transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--surf2);color:var(--tx);cursor:pointer;font-family:inherit;font-size:.95rem;min-height:40px}
+.chip.on{background:var(--p);color:var(--onp);border-color:var(--p)}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}.sw.on{border-color:var(--tx)}
+/* counter */
+.counterWrap{display:grid;gap:12px}
+@media(min-width:820px){.counterWrap{grid-template-columns:1.25fr 1fr}}
+#arena{position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;text-align:center;outline:none;box-shadow:var(--sh)}
+#arena.fs{position:fixed;inset:0;z-index:70;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:var(--bg);border:0}
+#tapZone{cursor:pointer;border-radius:50%}
+.ringBox{position:relative;width:min(84vw,400px,58vh);aspect-ratio:1;margin:6px auto}
+#arena.fs .ringBox{width:min(88vw,74vh)}
+.bead{position:absolute;width:3.7%;aspect-ratio:1;border-radius:50%;background:var(--bead);transform:translate(-50%,-50%);transition:background .12s,transform .15s}
+.bead.on{background:var(--beadon);transform:translate(-50%,-50%) scale(1.22)}
+.bead.cur{box-shadow:0 0 0 3px var(--p)}
+.ringBox.nobead .bead{display:none}
+.ringBox svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ctr{position:absolute;inset:11%;border-radius:50%;background:var(--surf2);border:2px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:inset 0 0 24px rgba(0,0,0,.06)}
+#cnt{font-size:clamp(3rem,13vw,4.8rem);font-weight:700;color:var(--p2);line-height:1;transition:transform .1s}
+#cnt.pop{transform:scale(1.12)}
+.nm{font-weight:700;font-size:1.25rem}
+.rise{position:absolute;left:50%;top:45%;pointer-events:none;color:var(--p2);font-weight:700;animation:up 1.2s forwards;white-space:nowrap}
+@keyframes up{to{transform:translate(-50%,-110px);opacity:0}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:120;animation:in .3s;max-width:90vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal>div{background:var(--surf);border-radius:var(--r);padding:20px;max-width:440px;width:100%;max-height:90vh;overflow:auto;animation:in .25s}
+.modal .btn{width:100%;margin:4px 0;text-align:left}
+#menu{position:absolute;right:10px;top:58px;background:var(--surf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);display:none;min-width:220px;overflow:hidden;z-index:40}
+#menu.on{display:block}#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:12px 16px;font-family:inherit;font-size:1rem;cursor:pointer}
+#menu button:hover{background:var(--surf2)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;margin-bottom:22px}
+.chart div{flex:1;background:var(--p);border-radius:6px 6px 0 0;min-height:3px;position:relative}
+.chart span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:.65rem;color:var(--mut)}
+.list>div{padding:8px 0;border-bottom:1px solid var(--bd);font-size:.95rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal i{aspect-ratio:1;border-radius:7px;background:var(--surf2);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-style:normal}.cal i.h{background:var(--p);color:var(--onp)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lib button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);cursor:pointer;font-family:inherit;min-height:56px}
+.lib button.on{border-color:var(--p);background:var(--surf2);box-shadow:0 0 0 2px var(--p)}
+.lib b{display:block;font-size:1.1rem}.lib small{color:var(--mut)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.set:last-child{border:0}
+.tg{width:52px;height:30px;border-radius:99px;background:var(--bd);border:0;position:relative;cursor:pointer;flex:none}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg.on{background:var(--p)}.tg.on::after{transform:translateX(22px)}
+.gwrap{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--bd)}
+#bubArea{position:relative;height:62vh;min-height:340px;overflow:hidden;touch-action:manipulation}
+.bub{position:absolute;bottom:-130px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;padding:6px;cursor:pointer;animation:rise linear forwards;overflow:hidden;user-select:none;line-height:1.1}
+@keyframes rise{to{bottom:108%}}
+.bub.pp{animation:pp .22s forwards!important}@keyframes pp{to{transform:scale(1.5);opacity:0}}
+#snk{display:block;margin:0 auto;width:min(94vw,460px);aspect-ratio:1;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,68px);gap:6px;justify-content:center;margin-top:10px}
+.dpad button{height:58px;font-size:1.4rem}
+.hud{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-weight:700;pointer-events:none;z-index:2}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px 10px 100px}
+footer a{margin:0 6px;cursor:pointer}
+@media(min-width:820px){footer{padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style></head><body>
+<header>
+<div class="logo" onclick="go('chant')">📿 <span id="appN"></span></div>
+<div class="tnav" id="tnav"></div>
+<button class="ib" id="langB" onclick="setLang(S.lang==='hi'?'en':'hi')" aria-label="Language"></button>
+<button class="ib" onclick="go('settings')" aria-label="Settings">⚙</button>
+<button class="ib" id="menuB" aria-label="More" aria-haspopup="true">⋮</button>
+<div id="menu"></div>
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<nav class="bnav" id="bnav"></nav>
+<script>
+const CONFIG={email:'',instagram:'',premiumConfigured:false};
+const MANT=[['राधा','Radha'],['श्रीराधा','Shri Radha'],['राधा-राधा','Radha-Radha'],['शिव','Shiv'],['श्याम सदा शिव','Shyam Sada Shiv'],['महादेव','Mahadev'],['हर-हर महादेव','Har-Har Mahadev'],['हनुमान','Hanuman'],['श्रीराम','Shri Ram'],['राम','Ram'],['सीताराम','Sita Ram'],['जय श्रीराम','Jai Shri Ram'],['कृष्णा','Krishna'],['राधेकृष्णा','Radhe Krishna'],['गोविंद','Govind'],['गोपाल','Gopal'],['विष्णु','Vishnu'],['नारायण','Narayan'],['गणेश','Ganesh'],['दुर्गा','Durga'],['काली','Kali'],['अंबे','Ambe'],['लक्ष्मी','Lakshmi'],['सरस्वती','Saraswati'],['जगदीश','Jagdish'],['जगन्नाथ','Jagannath'],['बालाजी','Balaji'],['खाटू श्याम','Khatu Shyam'],['श्यामराम','Shyam Ram'],['श्यामा श्याम','Shyama Shyam'],['ओम','Om'],['वाहेगुरु','Waheguru'],['सनातन वाहेगुरु','Sanatan Waheguru'],['सनातन','Sanatan']].map((m,i)=>({id:'m'+i,hi:m[0],en:m[1]}));
+const THEMES=[
+['prabhat','प्रभात','Prabhat',{bg:'#FFF6E5',surf:'#FFFCF4',surf2:'#FCE9C9',tx:'#3B2412',mut:'#7d5a3c',bd:'#EBCDA0',p:'#E8761A',p2:'#C85F0B',onp:'#fff',bead:'#e4c9a0',beadon:'#000'}],
+['shyam','श्याम','Shyam',{bg:'#101d2e',surf:'#17283d',surf2:'#1f3550',tx:'#e6eefb',mut:'#9bb0cc',bd:'#2d4766',p:'#4f8df0',p2:'#7aa9f5',onp:'#08121f',bead:'#2f4a6b',beadon:'#9cc2ff'}],
+['ratri','रात्रि','Ratri',{bg:'#14100c',surf:'#1f1812',surf2:'#2b2118',tx:'#f3e4cf',mut:'#b9a285',bd:'#43331f',p:'#F08A2E',p2:'#ffa850',onp:'#1a0e05',bead:'#4a3a28',beadon:'#ffb561'}],
+['kashi','काशी','Kashi',{bg:'#F4EFE6',surf:'#FBF8F1',surf2:'#E9E0CF',tx:'#2d2a24',mut:'#6f6757',bd:'#d6c9ad',p:'#B8860B',p2:'#8d6508',onp:'#fff',bead:'#d8cdb4',beadon:'#2d2a24'}],
+['tulsi','काशी तुलसी','Kashi Tulsi',{bg:'#EDF3E6',surf:'#F7FBF2',surf2:'#DCE8CF',tx:'#1f3320',mut:'#5b7459',bd:'#bcd0a8',p:'#3E7D32',p2:'#2b5c22',onp:'#fff',bead:'#c4d6b0',beadon:'#14301a'}],
+['keli','केली कुंज','Keli Kunj',{bg:'#F7EEF6',surf:'#FFF9FE',surf2:'#EBD6EA',tx:'#3a1f3b',mut:'#7c5a7e',bd:'#dcb9db',p:'#C2410C',p2:'#9a3412',onp:'#fff',bead:'#e0c4df',beadon:'#3a1f3b'}],
+['bhagwa','भगवा','Bhagwa',{bg:'#FFEBD0',surf:'#FFF5E6',surf2:'#FFD9A6',tx:'#4a1f00',mut:'#8a4b13',bd:'#f0b36a',p:'#FF7A00',p2:'#D95F00',onp:'#fff',bead:'#f2c88f',beadon:'#000'}],
+['pink','Pink','Pink',{bg:'#FFEFF4',surf:'#FFF8FA',surf2:'#FFD9E5',tx:'#4a1630',mut:'#8d4a69',bd:'#f3b6cb',p:'#E91E63',p2:'#B0124A',onp:'#fff',bead:'#f5c3d3',beadon:'#4a1630'}],
+['white','White','White',{bg:'#F6F6F4',surf:'#FFFFFF',surf2:'#ECECE8',tx:'#222',mut:'#666',bd:'#d9d9d3',p:'#2f2f2f',p2:'#000',onp:'#fff',bead:'#d7d7d0',beadon:'#000'}],
+['brown','Brown','Brown',{bg:'#EFE3D6',surf:'#F8F0E6',surf2:'#DEC9B2',tx:'#33200f',mut:'#76563a',bd:'#c6a888',p:'#7B4A22',p2:'#59340f',onp:'#fff',bead:'#cdb092',beadon:'#2b1707'}],
+['lotus','कमल','Lotus',{bg:'#FDF1F1',surf:'#FFF9F9',surf2:'#F8DADA',tx:'#43202a',mut:'#85505e',bd:'#ebb7bf',p:'#D6456B',p2:'#a82c4e',onp:'#fff',bead:'#f0c5cb',beadon:'#43202a'}],
+['ganga','गंगा','Ganga',{bg:'#E8F3F6',surf:'#F5FBFC',surf2:'#CFE6EC',tx:'#10323c',mut:'#4e7885',bd:'#a9cfd9',p:'#0E7C93',p2:'#095a6b',onp:'#fff',bead:'#b7d7df',beadon:'#10323c'}]];
+const GT=[['Saffron / भगवा','#FFEBD0','#FF7A00','#8a3d00'],['Pink','#FFE3EC','#E91E63','#ad1457'],['White','#FFFFFF','#444444','#111111'],['Brown','#EBD9C6','#7B4A22','#4a2a10'],['Night','#101826','#7aa9f5','#4f8df0'],['Tulsi','#E4F0DA','#3E7D32','#1f5a1a'],['Lotus','#FCE4EC','#D6456B','#a82c4e'],['Ganga','#D8EEF3','#0E7C93','#095a6b'],['Gold','#FFF3C8','#C79100','#8c6500'],['Royal','#20143a','#b388ff','#7c4dff']];
+const BCOL=['#FF7A00','#E91E63','#7B4A22','#3E7D32','#0E7C93','#7c4dff','#C79100','#ffffff'];
+const L={
+app:['भक्ति नाम जप','Bhakti Naam Jap'],counter:['काउंटर','Counter'],game:['खेल','Game'],streak:['स्ट्रीक','Streak'],stats:['आँकड़े','Stats'],leader:['लीडरबोर्ड','Leaderboard'],library:['लाइब्रेरी','Library'],settings:['सेटिंग्स','Settings'],more:['और','More'],
+profile:['प्रोफ़ाइल','Profile'],premium:['प्रीमियम','Premium'],help:['सहायता','Help'],move:['अपनी गिनती ले जाएँ','Move Your Counts'],about:['हमारे बारे में','About Us'],contact:['संपर्क','Contact Us'],privacy:['गोपनीयता नीति','Privacy Policy'],terms:['सेवा की शर्तें','Terms of Service'],refund:['रिफ़ंड नीति','Refund Policy'],
+today:['आज','Today'],mala:['माला','Mala'],total:['कुल','Total'],time:['समय','Time'],lifetime:['आजीवन','Lifetime'],totalMala:['कुल माला','Total Mala'],
+tap:['गिनने के लिए टैप करें','Tap to count'],fs:['फुलस्क्रीन','Fullscreen'],exitfs:['वापस','Back'],undo:['पूर्ववत','Undo'],target:['लक्ष्य','Target'],reset:['रीसेट','Reset'],controls:['और नियंत्रण','More controls'],
+countup:['काउंट अप','Count up'],countdown:['काउंटडाउन','Countdown'],timer:['टाइमर','Timer'],auto:['ऑटो काउंट','Auto count'],haptic:['हैप्टिक','Haptic'],
+st:['शुरू','Start'],pa:['रोकें','Pause'],re:['जारी रखें','Resume'],rs:['रीसेट','Reset'],tdone:['समय पूरा! 🙏','Time is up! 🙏'],
+r_undo:['अंतिम गिनती वापस','Undo last count'],r_undoD:['एक कदम पीछे जाता है।','Steps back by one.'],r_zero:['काउंटर शून्य करें','Reset the counter'],r_zeroD:['काउंटर शून्य होगा। आज, माला और इतिहास बने रहेंगे।','Back to zero. Today, mala and history are kept.'],r_fin:['सत्र पूरा करें','Finish the session'],r_finD:['माला सहेजकर शून्य से नई शुरुआत।','Banks the mala and starts fresh at zero.'],r_clr:['आज की गिनती हटाएँ','Clear today'],r_clrD:['आज की गिनती आपके रिकॉर्ड से हटेगी।','Removes today\'s count from your record.'],r_all:['सब कुछ मिटाएँ','Erase everything'],r_allD:['केवल इस डिवाइस का डेटा मिटेगा।','Changes only this device.'],
+setT:['लक्ष्य तय करें','Set a target'],noT:['कोई लक्ष्य नहीं','No target'],custT:['अपना लक्ष्य','Custom target'],set:['सेट','Set'],tReached:['लक्ष्य पूरा! 🙏','Target reached! 🙏'],malaDone:['एक माला पूर्ण! 🙏','One mala complete! 🙏'],
+yp:['आपका अभ्यास','Your practice'],last7:['पिछले 7 दिन','Last 7 days'],best:['सर्वश्रेष्ठ दिन','Best day'],active:['सक्रिय दिन','Active days'],tom:['माला पर समय','Time on the mala'],pace:['गति','Pace'],hist:['इतिहास','History'],none:['अभी कुछ नहीं','Nothing yet'],perMin:['/मिनट','/min'],scopeAll:['सभी नाम','All names'],scopeOne:['यह नाम','This name'],
+search:['नाम खोजें…','Search names…'],mine:['आपके अपने नाम','Your own names'],addC:['अपना नाम/मंत्र जोड़ें','Add your own name/mantra'],typeC:['अपना मंत्र लिखें','Type your mantra'],saveC:['सहेजें व चुनें','Save & select'],noRes:['कोई नाम नहीं मिला','No names found'],del:['हटाएँ','Delete'],all34:['पूरी लाइब्रेरी','Full library'],
+theme:['थीम','Theme'],numerals:['अंक','Numerals'],language:['भाषा','Language'],whileC:['गिनते समय','While counting'],bubbles:['नाम बबल','Name bubbles'],bubblesD:['गिनते समय नाम ऊपर उठता है।','The name rises as you count.'],ring:['मनका रिंग','Bead ring'],ringD:['माला के मनके रिंग में दिखाएँ।','Show mala beads around the ring.'],wake:['स्क्रीन चालू रखें','Keep screen awake'],wakeD:['गिनते समय स्क्रीन बंद नहीं होगी (यदि ब्राउज़र समर्थन करे)।','Screen stays on while counting (where supported).'],hapD:['हर गिनती पर हल्का कंपन (समर्थित फ़ोन पर)।','A short pulse on every count (on supported phones).'],autoI:['ऑटो काउंट अंतराल','Auto count interval'],timerLen:['टाइमर अवधि','Timer length'],yourData:['आपका डेटा','Your data'],backup:['बैकअप','Back up'],restore:['रिस्टोर','Restore'],saved:['सहेजा गया','Saved'],invalid:['अमान्य इनपुट','Invalid input'],confirm:['क्या आप निश्चित हैं?','Are you sure?'],yes:['हाँ','Yes'],no:['नहीं','No'],close:['बंद करें','Close'],unsupported:['इस डिवाइस पर समर्थित नहीं','Not supported on this device'],autoSave:['इस ब्राउज़र में अपने-आप सहेजा जाता है।','Saved automatically in this browser.'],
+bubble:['नाम बबल पॉप','Naam Bubble Pop'],snake:['नाम स्नेक','Naam Snake'],gset:['गेम सेटिंग्स','Game settings'],speed:['गति','Speed'],gtheme:['गेम थीम','Game theme'],bgc:['बैकग्राउंड रंग','Background color'],bubc:['बबल रंग','Bubble color'],snc:['साँप का रंग','Snake color'],look:['बबल रूप','Bubble look'],filled:['भरा','Filled'],outline:['रेखा','Outline'],pause:['रोकें','Pause'],resume:['जारी','Resume'],back:['वापस','Back'],pops:['इस खेल की गिनती','Game count'],gnote:['खेल में हर सफल पॉप/मंत्र आपकी नाम जप गिनती में जुड़ता है। खेल अनंत है।','Every pop / mantra in a game adds to your Naam Jap count. Play is endless.'],snkHow:['तीर/WASD या स्वाइप से मोड़ें। मंत्र खाएँ या उसे कहीं से भी छुएँ। किनारे से पार निकलें; अपने शरीर से टकराने पर पूँछ कट जाती है, खेल चलता रहता है।','Steer with arrows/WASD or swipe. Eat a mantra or touch it from any side. Edges wrap; hitting your body just trims the tail — the game never ends.'],
+login:['लॉगिन / रजिस्टर','Login / Register'],logout:['लॉगआउट','Logout'],guest:['अतिथि मोड','Guest mode'],name:['नाम','Name'],email:['ईमेल','Email'],gnote2:['अतिथि के रूप में आप बिना रजिस्टर किए पूरा काउंटर और खेल उपयोग कर सकते हैं।','As a guest you can use the full counter and games without registering.'],
+streakNow:['वर्तमान स्ट्रीक','Current streak'],streakBest:['सबसे लंबी स्ट्रीक','Longest streak'],days:['दिन','days'],last28:['पिछले 28 दिन','Last 28 days'],
+lbNote:['लीडरबोर्ड के लिए ऑनलाइन सर्वर चाहिए। अभी कॉन्फ़िगर नहीं है, इसलिए कोई रैंक नहीं दिखाई जा रही।','The leaderboard needs an online server. It is not configured yet, so no ranks are shown.'],
+premNote:['प्रीमियम के लिए भुगतान प्रणाली कॉन्फ़िगर करनी होगी। अभी कोई भुगतान सक्रिय नहीं है और कोई कीमत तय नहीं की गई है।','Premium requires a payment system to be configured. No payment is active and no price has been set.'],
+moveT:['अपनी गिनती एक डिवाइस से दूसरे में ले जाने के लिए बैकअप फ़ाइल बनाइए और नए डिवाइस पर रिस्टोर कीजिए।','To move your counts to another device, create a backup file and restore it on the new device.'],
+aboutT:['भक्ति नाम जप एक शांत, निजी नाम-जप साथी है: 108 मनकों की माला, लक्ष्य, टाइमर, आँकड़े और दो नाम-खेल।','Bhakti Naam Jap is a calm, private name-chanting companion: a 108-bead mala, targets, timers, stats and two name games.'],
+owner:['वेबसाइट स्वामी','Website owner'],ownerT:['स्वामी की जानकारी यहाँ जोड़ी जाएगी।','Owner details will be added here.'],
+emailL:['ईमेल','Email'],insta:['इंस्टाग्राम','Instagram'],notSet:['अभी उपलब्ध नहीं (स्वामी द्वारा जोड़ा जाएगा)','Not set yet (to be added by the owner)'],
+h1:['नाम चुनें: लाइब्रेरी खोलें, खोजें या अपना नाम जोड़ें।','Select a name: open Library, search, or add your own.'],h2:['गिनना: रिंग पर टैप करें (कंप्यूटर पर Space)। हर टैप एक गिनती।','Count: tap the ring (Space on a computer). Each tap is one count.'],h3:['माला: 108 गिनती पर एक माला पूरी होती है और अगली अपने-आप शुरू होती है।','Mala: at 108 counts one mala completes and the next begins.'],h4:['टाइमर: और नियंत्रण में काउंट-अप या काउंटडाउन चुनें।','Timer: pick count-up or countdown in More controls.'],h5:['थीम: सेटिंग्स → थीम।','Themes: Settings → Theme.'],h6:['खेल: गेम टैब में दो खेल हैं; सेटिंग्स खेल के अंदर हैं।','Games: two games in the Game tab; their settings are inside.'],h7:['बैकअप/रिस्टोर: सेटिंग्स → आपका डेटा।','Backup / restore: Settings → Your data.'],
+privT:['आपकी गिनती केवल आपके डिवाइस में रहती है। कोई डेटा किसी सर्वर पर नहीं भेजा जाता।','Your counts stay on your device only. No data is sent to any server.'],termsT:['यह सेवा भक्ति और व्यक्तिगत साधना के लिए जैसी है वैसी उपलब्ध है।','This service is provided as is for devotion and personal practice.'],refundT:['अभी कोई भुगतान सक्रिय नहीं है। भुगतान शुरू होने पर रिफ़ंड नीति यहाँ प्रकाशित होगी।','No payment is active yet. A refund policy will be published here when payments begin.'],
+erased:['डेटा मिटा दिया गया','Data erased']
+};
+const t=k=>(L[k]||[k,k])[S.lang==='hi'?0:1];
+const DEF={v:2,lang:'hi',theme:'prabhat',num:'en',mantra:'m9',customs:[],byM:{},days:{},off:{},tmSec:{},sess:[],target:108,haptic:true,bubbles:true,ring:true,wake:false,autoOn:false,autoInt:1.5,timerLen:15,
+timer:{mode:'up',run:false,start:0,acc:0},user:null,g:{bub:{speed:1,theme:0,color:'#FF7A00',bg:'#FFEBD0',look:'filled'},snk:{speed:1,theme:0,color:'#8a3d00',bg:'#FFEBD0'}}};
+let S=JSON.parse(JSON.stringify(DEF));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>S.num==='dev'?String(s).replace(/\d/g,d=>'०१२३४५६७८९'[d]):String(s);
+const nf=n=>D(Number(n).toLocaleString('en-IN'));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const dayKey=(ts=Date.now())=>new Intl.DateTimeFormat('en-CA',{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}).format(ts);
+/* persistence */
+let db,sto;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('bnj2',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+const idbGet=()=>new Promise(r=>{if(!db)return r(null);const q=db.transaction('kv').objectStore('kv').get('s');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+function persist(){const s=JSON.stringify(S);try{localStorage.setItem('bnj2_state',s)}catch(e){}if(db)try{db.transaction('kv','readwrite').objectStore('kv').put(s,'s')}catch(e){}}
+const save=()=>{clearTimeout(sto);sto=setTimeout(persist,200)};
+addEventListener('visibilitychange',()=>{if(document.hidden)persist()});addEventListener('pagehide',persist);
+async function load(){await openDB();let raw=await idbGet()||localStorage.getItem('bnj2_state');
+if(raw){try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(raw));S.timer=Object.assign({},DEF.timer,S.timer)}catch(e){}}
+else{const old=localStorage.getItem('bnj_state');if(old){try{const o=JSON.parse(old);if(o.total){S.byM.m9={total:o.total,days:o.days||{}};S.days=o.days||{};S.lang=o.lang||'hi'}}catch(e){}}}
+S.g=Object.assign({},DEF.g,S.g);}
+/* helpers */
+const allMantras=()=>MANT.map(m=>({id:m.id,hi:m.hi,en:m.en})).concat(S.customs.map(c=>({id:c.id,hi:c.text,en:c.text,custom:1})));
+const curM=()=>allMantras().find(m=>m.id===S.mantra)||MANT[9];
+const mName=()=>S.lang==='hi'?curM().hi:curM().en;
+const mHi=()=>curM().hi;
+const rec=()=>S.byM[S.mantra]||(S.byM[S.mantra]={total:0,days:{}});
+const sessCount=()=>Math.max(0,rec().total-(S.off[S.mantra]||0));
+const todayC=()=>rec().days[dayKey()]||0;
+const beadsOn=()=>{const c=sessCount();return c===0?0:((c-1)%108)+1};
+const lifeAll=()=>Object.values(S.byM).reduce((a,b)=>a+b.total,0);
+const malaTot=()=>Math.floor(rec().total/108);
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML='<div>'+html+'</div>';m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
+function ask(msg,fn){const m=modal(`<p>${esc(msg)}</p><div class="row"><button class="btn dng" style="width:auto" id="ay">${t('yes')}</button><button class="btn sec" style="width:auto" id="an">${t('no')}</button></div>`);m.querySelector('#an').onclick=()=>m.remove();m.querySelector('#ay').onclick=()=>{m.remove();fn()}}
+const fmtT=ms=>{ms=Math.max(0,Math.floor(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return D((h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))};
+function vib(n){if(S.haptic&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}}
+function applyTheme(){const th=(THEMES.find(x=>x[0]===S.theme)||THEMES[0])[3];for(const k in th)document.documentElement.style.setProperty('--'+k,th[k]);document.documentElement.lang=S.lang}
+function setLang(l){S.lang=l;save();render()}
+/* core count */
+let lastTapT=0;
+function count(src){
+const r=rec(),k=dayKey(),now=Date.now();
+r.total++;r.days[k]=(r.days[k]||0)+1;S.days[k]=(S.days[k]||0)+1;
+if(lastTapT&&now-lastTapT<30000){S.tmSec[k]=(S.tmSec[k]||0)+(now-lastTapT)/1000}lastTapT=now;
+const sc=sessCount();
+if(sc%108===0){toast(t('malaDone'));vib([60,40,60])}else vib(12);
+if(S.target&&sc===S.target){toast(t('tReached'))}
+save();if(src==='arena')updateCounter(true);return sc}
+function undo(){const r=rec(),k=dayKey();if(r.total<=0||(r.days[k]||0)<=0)return;r.total--;r.days[k]--;S.days[k]--;save();updateCounter()}
+function updateCounter(pop){const c=$('cnt');if(!c)return;const on=beadsOn();c.textContent=nf(on);
+document.querySelectorAll('#ringBox .bead').forEach((b,i)=>{b.classList.toggle('on',i<on);b.classList.toggle('cur',i===on-1)});
+const f=$('arc');if(f)f.setAttribute('stroke-dasharray',(on/108*100)+' 100');
+const m={sToday:nf(todayC()),sMala:nf(Math.floor(sessCount()/108)),sTot:nf(rec().total),sMT:nf(malaTot()),sTime:fmtT(tmElapsed())};for(const i in m){const e=$(i);if(e)e.textContent=m[i]}
+const p=$('prog');if(p)p.textContent=`${nf(on)} ${S.lang==='hi'?'में से':'of'} ${nf(108)} · ${t('mala')} ${nf(Math.floor(sessCount()/108)+1)}`;
+if(pop){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),90);if(S.bubbles){const a=$('tapZone');const s=document.createElement('span');s.className='rise';s.textContent=mName();s.style.marginLeft=(Math.random()*60-30)+'px';a.appendChild(s);setTimeout(()=>s.remove(),1200)}}}
+/* fullscreen: DOM is never rebuilt on tap, only text nodes update */
+function toggleFS(){const a=$('arena');if(!a)return;if(a.classList.contains('fs')){exitFS()}else{a.classList.add('fs');$('fsB').textContent='← '+t('exitfs');try{const p=a.requestFullscreen&&a.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}}}
+function exitFS(){const a=$('arena');if(a){a.classList.remove('fs');$('fsB').textContent='⛶ '+t('fs')}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){const a=$('arena');if(a&&a.classList.contains('fs')&&a.dataset.keep!=='1'){a.classList.remove('fs');const b=$('fsB');if(b)b.textContent='⛶ '+t('fs')}}});
+/* wake lock */
+let wl=null;async function wakeSet(){try{if(S.wake&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen')}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.wake&&cur==='chant')wakeSet()});
+/* auto count */
+let aI=null;function autoSet(){clearInterval(aI);aI=null;if(S.autoOn&&cur==='chant'){aI=setInterval(()=>{count('arena')},S.autoInt*1000)}}
+/* timer (timestamp based) */
+let tmI=null;
+const tmElapsed=()=>S.timer.acc+(S.timer.run?Date.now()-S.timer.start:0);
+const tmLen=()=>S.timerLen*60000;
+function tmToggle(){if(S.timer.run){S.timer.acc=tmElapsed();S.timer.run=false}else{S.timer.run=true;S.timer.start=Date.now()}save();tmLoop();tmDraw()}
+function tmReset(){S.timer.run=false;S.timer.acc=0;S.timer.start=0;save();tmDraw()}
+function tmLoop(){clearInterval(tmI);if(S.timer.run)tmI=setInterval(tmDraw,250)}
+function tmDraw(){const e=tmElapsed();let fin=false,txt;if(S.timer.mode==='down'){const rem=tmLen()-e;txt=fmtT(rem);if(rem<=0&&S.timer.run)fin=true}else txt=fmtT(e);
+document.querySelectorAll('.tmShow').forEach(x=>x.textContent=txt);const s=$('sTime');if(s)s.textContent=txt;
+document.querySelectorAll('.tmBtn').forEach(b=>b.textContent=S.timer.run?t('pa'):(S.timer.acc>0?t('re'):t('st')));
+if(fin){S.timer.run=false;S.timer.acc=tmLen();save();clearInterval(tmI);toast(t('tdone'));vib([200,100,200])}}
+/* stats */
+const dayN=n=>Array.from({length:n},(_,i)=>{const k=dayKey(Date.now()-(n-1-i)*864e5);return [k,i]});
+function scopeDays(all){return all?S.days:rec().days}
+function streakInfo(days){const keys=Object.keys(days).filter(k=>days[k]>0).sort();let best=0,run=0,prev=null;for(const k of keys){run=(prev&&(new Date(k)-new Date(prev))===864e5)?run+1:1;best=Math.max(best,run);prev=k}
+let cur=0,d=Date.now();if(!(days[dayKey(d)]>0))d-=864e5;while(days[dayKey(d)]>0){cur++;d-=864e5}return {cur,best}}
+function statsBlock(all){const days=scopeDays(all),tot=all?lifeAll():rec().total,td=days[dayKey()]||0;const l7=dayN(7).map(([k])=>[k,days[k]||0]);const mx=Math.max(1,...l7.map(x=>x[1]));
+const keys=Object.keys(days).filter(k=>days[k]>0);const bestD=Math.max(0,...keys.map(k=>days[k]));const secs=all?Object.values(S.tmSec).reduce((a,b)=>a+b,0):Object.values(S.tmSec).reduce((a,b)=>a+b,0);
+const mins=Math.round(secs/60);const tdMin=(S.tmSec[dayKey()]||0)/60;const pace=tdMin>=1?(td/tdMin).toFixed(1):'—';const st=streakInfo(days);
+return `<div class="grid"><div class="stat"><b>${nf(td)}</b><small>${t('today')}</small></div><div class="stat"><b>${nf(Math.floor(tot/108))}</b><small>${t('mala')}</small></div><div class="stat"><b>${nf(st.cur)}</b><small>${t('streak')}</small></div><div class="stat"><b>${nf(tot)}</b><small>${t('lifetime')}</small></div></div>
+<h3>${t('last7')}</h3><div class="chart">${l7.map(([k,v])=>`<div style="height:${v/mx*100}%" title="${k}: ${v}"><span>${D(k.slice(8))}</span></div>`).join('')}</div>
+<div class="grid"><div class="stat"><b>${nf(bestD)}</b><small>${t('best')}</small></div><div class="stat"><b>${nf(keys.length)}</b><small>${t('active')}</small></div><div class="stat"><b>${nf(mins)}${S.lang==='hi'?' मि':'m'}</b><small>${t('tom')}</small></div><div class="stat"><b>${D(pace)}</b><small>${t('pace')} ${t('perMin')}</small></div></div>
+<h3>${t('hist')}</h3><div class="list">${Object.keys(days).filter(k=>days[k]>0).sort().reverse().slice(0,30).map(k=>`<div class="row sp"><span>${D(k)}</span><b>${nf(days[k])}</b></div>`).join('')||t('none')}</div>`}
+/* views */
+const NAVV=[['chant','counter','🙏'],['game','game','🎮'],['streak','streak','🔥'],['stats','stats','📊'],['library','library','📚']];
+const MORE=['leader','profile','premium','help','move','about','contact','privacy','terms','refund'];
+const V={};
+V.chant=()=>`<div class="counterWrap"><div id="arena" tabindex="0" aria-label="${t('tap')}">
+<div class="row sp"><button class="btn sec sm" onclick="go('library')">📚 ${t('library')}</button><span class="nm">${esc(mName())}</span><button class="btn sec sm" id="fsB" onclick="toggleFS()">⛶ ${t('fs')}</button></div>
+<div class="row" style="justify-content:center;gap:16px;margin:8px 0"><span>${t('today')} <b id="sToday"></b></span><span>${t('mala')} <b id="sMala"></b></span><span>${t('total')} <b id="sTot"></b></span><span>${t('time')} <b id="sTime"></b></span></div>
+<div class="ringBox ${S.ring?'':'nobead'}" id="ringBox">${beads()}<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--bd)" stroke-width="1.2"/><circle id="arc" cx="18" cy="18" r="15.9" fill="none" stroke="var(--p)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+<div class="ctr" id="tapZone" style="pointer-events:auto;cursor:pointer;touch-action:manipulation"><div id="cnt">0</div><small id="prog"></small><small style="color:var(--mut)">${t('tap')}</small></div></div>
+<div class="row" style="justify-content:center"><button class="btn sec" onclick="undo()">↩ ${t('undo')}</button><button class="btn sec" onclick="targetModal()">🎯 ${t('target')}${S.target?' '+nf(S.target):''}</button><button class="btn sec" onclick="resetModal()">⟲ ${t('reset')}</button><button class="btn sec" onclick="moreModal()">⋯ ${t('controls')}</button></div>
+</div>
+<div class="card" style="margin:0"><h3>${t('yp')}</h3>${statsBlock(false)}</div></div>`;
+function beads(){let h='';for(let i=0;i<108;i++){const a=i/108*2*Math.PI-Math.PI/2;h+=`<i class="bead" style="left:${50+47*Math.cos(a)}%;top:${50+47*Math.sin(a)}%"></i>`}return h}
+function targetModal(){const m=modal(`<h3>${t('setT')}</h3><div class="chips">${[108,540,1080,5400,10800].map(n=>`<button class="chip ${S.target===n?'on':''}" data-n="${n}">${nf(n)}</button>`).join('')}<button class="chip ${!S.target?'on':''}" data-n="0">${t('noT')}</button></div><p>${t('custT')}</p><div class="row"><input type="number" id="tIn" min="1" max="9999999" value="${S.target||''}" style="width:150px"><button class="btn" style="width:auto" id="tSet">${t('set')}</button></div>`);
+const ap=n=>{S.target=n;save();m.remove();render()};m.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ap(+c.dataset.n));m.querySelector('#tSet').onclick=()=>{const v=parseInt(m.querySelector('#tIn').value);if(!(v>=1&&v<=9999999)){toast(t('invalid'));return}ap(v)}}
+function resetModal(){const m=modal(`<h3>${t('reset')}</h3>
+<button class="btn sec" data-a="u"><b>${t('r_undo')}</b><br><small>${t('r_undoD')}</small></button>
+<button class="btn sec" data-a="z"><b>${t('r_zero')}</b><br><small>${t('r_zeroD')}</small></button>
+<button class="btn sec" data-a="f"><b>${t('r_fin')}</b><br><small>${t('r_finD')}</small></button>
+<button class="btn sec" data-a="c"><b>${t('r_clr')}</b><br><small>${t('r_clrD')}</small></button>
+<button class="btn dng" data-a="e"><b>${t('r_all')}</b><br><small>${t('r_allD')}</small></button>`);
+m.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;m.remove();
+if(a==='u'){undo()}
+else if(a==='z'||a==='f'){ask(t('confirm'),()=>{S.off[S.mantra]=rec().total;save();updateCounter()})}
+else if(a==='c'){ask(t('confirm'),()=>{const r=rec(),k=dayKey(),n=r.days[k]||0;r.total-=n;r.days[k]=0;S.days[k]=Math.max(0,(S.days[k]||0)-n);S.off[S.mantra]=Math.min(S.off[S.mantra]||0,r.total);save();render()})}
+else if(a==='e'){ask(t('confirm'),()=>{S.byM={};S.days={};S.off={};S.tmSec={};S.sess=[];save();toast(t('erased'));render()})}})}
+function moreModal(){const m=modal(`<h3>${t('controls')}</h3>
+<p><b>${t('timer')}</b></p><div class="chips"><button class="chip ${S.timer.mode==='up'?'on':''}" data-m="up">${t('countup')}</button><button class="chip ${S.timer.mode==='down'?'on':''}" data-m="down">${t('countdown')} (${nf(S.timerLen)}${S.lang==='hi'?' मि':'m'})</button></div>
+<h2 class="tmShow" style="text-align:center;color:var(--p2);font-size:2.6rem"></h2><div class="row" style="justify-content:center"><button class="btn tmBtn" style="width:auto" onclick="tmToggle()"></button><button class="btn sec" style="width:auto" onclick="tmReset()">${t('rs')}</button></div>
+<div class="set"><span>${t('auto')} (${D(S.autoInt)}s)</span><button class="tg ${S.autoOn?'on':''}" id="aT" aria-label="auto"></button></div>
+<div class="set"><span>${t('haptic')}</span><button class="tg ${S.haptic?'on':''}" id="hT" aria-label="haptic"></button></div>
+<button class="btn sec" style="margin-top:8px" id="cl">${t('close')}</button>`);
+m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(S.timer.mode!==b.dataset.m){tmReset();S.timer.mode=b.dataset.m;save()}m.remove();moreModal()});
+m.querySelector('#aT').onclick=e=>{S.autoOn=!S.autoOn;e.target.classList.toggle('on',S.autoOn);save();autoSet()};
+m.querySelector('#hT').onclick=e=>{S.haptic=!S.haptic;e.target.classList.toggle('on',S.haptic);save();if(S.haptic&&!navigator.vibrate)toast(t('unsupported'));else vib(30)};
+m.querySelector('#cl').onclick=()=>m.remove();tmDraw()}
+V.streak=()=>{const st=streakInfo(S.days);const c28=dayN(28).map(([k])=>[k,S.days[k]||0]);return `<h2>🔥 ${t('streak')}</h2><div class="card"><div class="grid"><div class="stat"><b>${nf(st.cur)}</b><small>${t('streakNow')} (${t('days')})</small></div><div class="stat"><b>${nf(st.best)}</b><small>${t('streakBest')} (${t('days')})</small></div></div><h3>${t('last28')}</h3><div class="cal">${c28.map(([k,v])=>`<i class="${v>0?'h':''}" title="${k}: ${v}">${D(k.slice(8))}</i>`).join('')}</div></div>`};
+let scopeAll=true;
+V.stats=()=>`<h2>📊 ${t('stats')}</h2><div class="row"><button class="chip ${scopeAll?'on':''}" onclick="scopeAll=true;render()">${t('scopeAll')}</button><button class="chip ${!scopeAll?'on':''}" onclick="scopeAll=false;render()">${t('scopeOne')}: ${esc(mName())}</button></div><div class="card">${statsBlock(scopeAll)}</div>`;
+let q='';
+V.library=()=>`<h2>📚 ${t('library')}</h2><input type="search" id="qIn" placeholder="${t('search')}" value="${esc(q)}" style="width:100%" autocomplete="off">
+<div class="card"><h3>${t('addC')}</h3><div class="row"><input type="text" id="cIn" maxlength="60" placeholder="${t('typeC')}" style="flex:1;min-width:180px"><button class="btn" onclick="addCustom()">${t('saveC')}</button></div></div>
+<div id="libList"></div>`;
+function libFill(){const l=$('libList');if(!l)return;const s=q.trim().toLowerCase();const f=m=>!s||m.hi.toLowerCase().includes(s)||m.en.toLowerCase().includes(s);
+const cu=allMantras().filter(m=>m.custom&&f(m)),lb=allMantras().filter(m=>!m.custom&&f(m));
+const card=m=>`<button class="${S.mantra===m.id?'on':''}" data-id="${m.id}"><b>${esc(m.hi)}</b><small>${esc(m.custom?(S.byM[m.id]?nf(S.byM[m.id].total):''):m.en)}</small></button>`;
+l.innerHTML=(cu.length?`<h3>${t('mine')}</h3><div class="lib">${cu.map(card).join('')}</div>`:'')+`<h3>${t('all34')} (${nf(lb.length)})</h3>`+(lb.length?`<div class="lib">${lb.map(card).join('')}</div>`:`<p>${t('noRes')}</p>`);
+l.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.mantra=b.dataset.id;save();toast(esc(mName())+' ✓');libFill();});
+l.querySelectorAll('.lib button').forEach(b=>{const id=b.dataset.id;if(id&&id[0]==='c'){let tm;b.oncontextmenu=e=>{e.preventDefault();delCustom(id)};b.addEventListener('pointerdown',()=>{tm=setTimeout(()=>delCustom(id),700)});['pointerup','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(tm)))}})}
+function delCustom(id){ask(t('del')+'?',()=>{S.customs=S.customs.filter(c=>c.id!==id);if(S.mantra===id)S.mantra='m9';save();libFill()})}
+function addCustom(){const v=$('cIn').value.trim().replace(/\s+/g,' ');if(!v||v.length>60){toast(t('invalid'));return}const ex=allMantras().find(m=>m.hi===v);if(ex){S.mantra=ex.id}else{const c={id:'c'+uid(),text:v};S.customs.push(c);S.mantra=c.id}save();$('cIn').value='';toast(t('saved'));libFill()}
+V.settings=()=>`<h2>⚙ ${t('settings')}</h2>
+<div class="card"><h3>${t('theme')}</h3><div class="chips">${THEMES.map(h=>`<button class="chip ${S.theme===h[0]?'on':''}" onclick="S.theme='${h[0]}';save();render()"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${h[3].p};margin-right:6px;vertical-align:middle"></span>${S.lang==='hi'?h[1]:h[2]}</button>`).join('')}</div>
+<h3>${t('numerals')}</h3><div class="chips"><button class="chip ${S.num==='en'?'on':''}" onclick="S.num='en';save();render()">123</button><button class="chip ${S.num==='dev'?'on':''}" onclick="S.num='dev';save();render()">१२३</button></div>
+<h3>${t('language')}</h3><div class="chips"><button class="chip ${S.lang==='hi'?'on':''}" onclick="setLang('hi')">हिन्दी</button><button class="chip ${S.lang==='en'?'on':''}" onclick="setLang('en')">English</button></div></div>
+<div class="card"><h3>${t('whileC')}</h3>
+<div class="set"><div><b>${t('haptic')}</b><br><small>${t('hapD')}</small></div><button class="tg ${S.haptic?'on':''}" onclick="tgl('haptic')"></button></div>
+<div class="set"><div><b>${t('bubbles')}</b><br><small>${t('bubblesD')}</small></div><button class="tg ${S.bubbles?'on':''}" onclick="tgl('bubbles')"></button></div>
+<div class="set"><div><b>${t('ring')}</b><br><small>${t('ringD')}</small></div><button class="tg ${S.ring?'on':''}" onclick="tgl('ring')"></button></div>
+<div class="set"><div><b>${t('wake')}</b><br><small>${'wakeLock' in navigator?t('wakeD'):t('unsupported')}</small></div><button class="tg ${S.wake?'on':''}" onclick="tgl('wake')"></button></div>
+<h3>${t('autoI')}</h3><div class="chips">${[1,1.5,2,3].map(n=>`<button class="chip ${S.autoInt===n?'on':''}" onclick="S.autoInt=${n};save();autoSet();render()">${D(n.toFixed(1))}s</button>`).join('')}</div>
+<h3>${t('timerLen')}</h3><div class="chips">${[5,10,15,20,30,45,60].map(n=>`<button class="chip ${S.timerLen===n?'on':''}" onclick="S.timerLen=${n};save();render()">${nf(n)} ${S.lang==='hi'?'मि':'min'}</button>`).join('')}</div></div>
+<div class="card"><h3>${t('yourData')}</h3><div class="row"><button class="btn" onclick="backup()">⬇ ${t('backup')}</button><label class="btn sec">⬆ ${t('restore')}<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></div><p><small>${t('autoSave')}</small></p></div>`;
+function tgl(k){S[k]=!S[k];save();if(k==='wake')wakeSet();render()}
+function backup(){const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bhakti-naam-jap-backup-'+dayKey()+'.json';a.click()}
+function restore(f){if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!d||typeof d.byM!=='object'||typeof d.days!=='object')throw 0;ask(t('confirm'),()=>{S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);persist();toast(t('saved'));render()})}catch(e){toast(t('invalid'))}})}
+V.profile=()=>`<h2>👤 ${t('profile')}</h2><div class="card">${S.user?`<h3>${esc(S.user.name)}</h3><p>${esc(S.user.email||'')}</p><button class="btn sec" onclick="S.user=null;save();render()">${t('logout')}</button>`:`<p>${t('gnote2')}</p><p><input type="text" id="uN" placeholder="${t('name')}" maxlength="40"></p><p><input type="email" id="uE" placeholder="${t('email')}" maxlength="80"></p><div class="row"><button class="btn" onclick="doLogin()">${t('login')}</button><button class="btn sec" onclick="go('chant')">${t('guest')}</button></div>`}</div>`;
+function doLogin(){const n=$('uN').value.trim(),e=$('uE').value.trim();if(!n||(e&&!/^\S+@\S+\.\S+$/.test(e))){toast(t('invalid'));return}S.user={name:n,email:e};save();render()}
+V.leader=()=>`<h2>🏆 ${t('leader')}</h2><div class="card"><p>${t('lbNote')}</p></div>`;
+V.premium=()=>`<h2>✨ ${t('premium')}</h2><div class="card"><p>${t('premNote')}</p></div>`;
+V.move=()=>`<h2>${t('move')}</h2><div class="card"><p>${t('moveT')}</p><div class="row"><button class="btn" onclick="backup()">⬇ ${t('backup')}</button><label class="btn sec">⬆ ${t('restore')}<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></div></div>`;
+V.help=()=>`<h2>${t('help')}</h2><div class="card list">${[1,2,3,4,5,6,7].map(i=>`<div>${t('h'+i)}</div>`).join('')}</div>`;
+V.about=()=>`<h2>${t('about')}</h2><div class="card"><p>${t('aboutT')}</p><h3>${t('owner')}</h3><p>${t('ownerT')}</p></div>`;
+V.contact=()=>{const e=CONFIG.email,i=CONFIG.instagram;const ig=i?(/^https?:/.test(i)?i:'https://instagram.com/'+i.replace(/^@/,'')):'';return `<h2>${t('contact')}</h2><div class="card"><p>✉ ${t('emailL')}: ${e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:t('notSet')}</p><p>📷 ${t('insta')}: ${ig?`<a href="${esc(ig)}" target="_blank" rel="noopener">${esc(i)}</a>`:t('notSet')}</p></div>`};
+V.privacy=()=>`<h2>${t('privacy')}</h2><div class="card"><p>${t('privT')}</p></div>`;
+V.terms=()=>`<h2>${t('terms')}</h2><div class="card"><p>${t('termsT')}</p></div>`;
+V.refund=()=>`<h2>${t('refund')}</h2><div class="card"><p>${t('refundT')}</p></div>`;
+/* games */
+V.game=()=>`<h2>🎮 ${t('game')}</h2><p><b>${esc(mName())}</b></p><div class="grid"><div class="card"><h3>🫧 ${t('bubble')}</h3><button class="btn" onclick="go('bubble')">${t('st')}</button></div><div class="card"><h3>🐍 ${t('snake')}</h3><button class="btn" onclick="go('snakeg')">${t('st')}</button></div></div><small>${t('gnote')}</small>`;
+const speedChips=(cur,fn,list)=>`<div class="chips">${list.map(s=>`<button class="chip ${cur===s?'on':''}" onclick="${fn}(${s})">${D(s)}x</button>`).join('')}</div>`;
+const themeChips=(cur,fn)=>`<div class="chips">${GT.map((g,i)=>`<button class="chip ${cur===i?'on':''}" onclick="${fn}(${i})"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${g[2]};margin-right:6px"></span>${g[0]}</button>`).join('')}</div>`;
+const swatches=(cur,fn,list)=>`<div class="chips">${list.map(c=>`<button class="sw ${cur.toLowerCase()===c.toLowerCase()?'on':''}" style="background:${c}" onclick="${fn}('${c}')" aria-label="${c}"></button>`).join('')}<input type="color" value="${cur}" onchange="${fn}(this.value)" style="width:44px;height:44px;border:0;background:none"></div>`;
+V.bubble=()=>{const g=S.g.bub;return `<div class="row sp"><h2>🫧 ${t('bubble')}</h2><div class="row"><button class="btn sec sm" id="bP" onclick="bubPause()">${t('pause')}</button><button class="btn sm" onclick="go('game')">${t('back')}</button></div></div>
+<div class="gwrap" style="background:${g.bg}"><div class="hud" style="color:#333"><span>${esc(mName())}</span><span>${t('pops')}: <b id="bSc">0</b></span></div><div id="bubArea"></div></div>
+<details class="card"><summary><b>${t('gset')}</b></summary><h3>${t('speed')}</h3>${speedChips(g.speed,'bSpeed',[0.5,0.75,1,1.5,2])}<h3>${t('gtheme')}</h3>${themeChips(g.theme,'bTheme')}<h3>${t('bgc')}</h3>${swatches(g.bg,'bBg',GT.map(x=>x[1]))}<h3>${t('bubc')}</h3>${swatches(g.color,'bCol',BCOL)}<h3>${t('look')}</h3><div class="chips"><button class="chip ${g.look==='filled'?'on':''}" onclick="bLook('filled')">${t('filled')}</button><button class="chip ${g.look==='outline'?'on':''}" onclick="bLook('outline')">${t('outline')}</button></div></details>`};
+let bI=null,bPaused=false,bSc=0;
+const gs=(o,k,v)=>{S.g[o][k]=v;save()};
+function bSpeed(v){gs('bub','speed',v);keepRender()}function bTheme(i){S.g.bub.theme=i;S.g.bub.bg=GT[i][1];S.g.bub.color=GT[i][2];save();keepRender()}function bBg(v){gs('bub','bg',v);keepRender()}function bCol(v){gs('bub','color',v);keepRender()}function bLook(v){gs('bub','look',v);keepRender()}
+function keepRender(){const open=document.querySelector('details.card')?.open;const sc=bSc;render();const d=document.querySelector('details.card');if(d&&open)d.open=true}
+function bubStart(){bubStop();bPaused=false;bSc=0;bI=setInterval(spawnBub,Math.max(260,700/S.g.bub.speed));spawnBub()}
+function bubStop(){clearInterval(bI);bI=null}
+function bubPause(){bPaused=!bPaused;document.querySelectorAll('.bub').forEach(b=>b.style.animationPlayState=bPaused?'paused':'running');$('bP').textContent=bPaused?t('resume'):t('pause')}
+function spawnBub(){const a=$('bubArea');if(!a||bPaused)return;const g=S.g.bub,w=a.clientWidth,sz=Math.max(70,Math.min(120,w/4.5))*(0.85+Math.random()*.35);
+const recent=[...a.children].filter(b=>!b.classList.contains('pp')&&parseFloat(b.style.bottom||0)<sz*2);let x=0;for(let i=0;i<10;i++){x=Math.random()*(w-sz);if(!recent.some(b=>Math.abs(b.offsetLeft-x)<sz))break}
+const b=document.createElement('div');b.className='bub';const dur=(a.clientHeight/ (70*g.speed));
+b.style.cssText=`width:${sz}px;height:${sz}px;left:${x}px;animation-duration:${dur}s;font-size:${sz/6.5}px;`+(g.look==='filled'?`background:radial-gradient(circle at 30% 30%,#ffffff88,${g.color});color:#fff;text-shadow:0 1px 2px #0006;border:2px solid ${g.color}`:`background:#ffffff33;border:3px solid ${g.color};color:${g.color}`);
+b.textContent=mHi();b.addEventListener('animationend',()=>b.remove());
+b.addEventListener('pointerdown',e=>{e.preventDefault();if(bPaused||b.classList.contains('pp'))return;b.classList.add('pp');setTimeout(()=>b.remove(),230);bSc++;$('bSc').textContent=nf(bSc);count('game');vib(10)});a.appendChild(b)}
+/* snake */
+V.snakeg=()=>{const g=S.g.snk;return `<div class="row sp"><h2>🐍 ${t('snake')}</h2><div class="row"><button class="btn sec sm" onclick="sPause()">⏯ ${t('pause')}</button><button class="btn sm" onclick="go('game')">${t('back')}</button></div></div>
+<div class="gwrap" style="background:${g.bg}"><div class="hud" style="color:#333"><span>${esc(mName())}</span><span>${t('pops')}: <b id="sSc">0</b></span></div><canvas id="snk" width="460" height="460"></canvas></div>
+<p><small>${t('snkHow')}</small></p>
+<div class="dpad"><span></span><button class="btn sec" onclick="sDir(0,-1)">▲</button><span></span><button class="btn sec" onclick="sDir(-1,0)">◀</button><button class="btn sec" onclick="sPause()">⏯</button><button class="btn sec" onclick="sDir(1,0)">▶</button><span></span><button class="btn sec" onclick="sDir(0,1)">▼</button><span></span></div>
+<details class="card"><summary><b>${t('gset')}</b></summary><h3>${t('speed')}</h3>${speedChips(g.speed,'sSpeed',[0.95,1,1.5,2,2.5])}<h3>${t('gtheme')}</h3>${themeChips(g.theme,'sTheme')}<h3>${t('snc')}</h3>${swatches(g.color,'sCol',GT.map(x=>x[3]).concat(['#E91E63','#7B4A22']))}<h3>${t('bgc')}</h3>${swatches(g.bg,'sBg',GT.map(x=>x[1]))}</details>`};
+function sSpeed(v){gs('snk','speed',v);sRestartTimer();keepSnk()}
+function sTheme(i){S.g.snk.theme=i;S.g.snk.bg=GT[i][1];S.g.snk.color=GT[i][3];save();keepSnk()}function sCol(v){gs('snk','color',v);keepSnk()}function sBg(v){gs('snk','bg',v);keepSnk()}
+function keepSnk(){const st=sn,sdv=sd,f=sf,sc=sCnt;const open=document.querySelector('details.card')?.open;render();const d=document.querySelector('details.card');if(d&&open)d.open=true;sn=st;sd=sdv;sq=[];sf=f;sCnt=sc;if($('sSc'))$('sSc').textContent=nf(sc);sDraw()}
+const N=20;let sn=[],sd={x:1,y:0},sq=[],sf=null,sI=null,sPaused=false,sCnt=0;
+function snkStart(){snkStop();sn=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];sd={x:1,y:0};sq=[];sCnt=0;sPaused=false;placeFood();sRestartTimer();sDraw()}
+function sRestartTimer(){clearInterval(sI);sI=setInterval(sTick,Math.round(240/S.g.snk.speed))}
+function snkStop(){clearInterval(sI);sI=null}
+function placeFood(){const free=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)if(!sn.some(s=>s.x===x&&s.y===y))free.push({x,y});sf=free[Math.floor(Math.random()*free.length)]||null}
+function sDir(x,y){const last=sq.length?sq[sq.length-1]:sd;if(x===-last.x&&y===-last.y)return;if(x===last.x&&y===last.y)return;if(sq.length<3)sq.push({x,y})}
+function sPause(){sPaused=!sPaused}
+function sTick(){if(sPaused||!$('snk'))return;if(sq.length)sd=sq.shift();const h={x:(sn[0].x+sd.x+N)%N,y:(sn[0].y+sd.y+N)%N};
+const hit=sn.findIndex((s,i)=>i>0&&s.x===h.x&&s.y===h.y);if(hit>0&&hit<sn.length){sn=sn.slice(0,Math.max(3,hit))}
+const eat=sf&&h.x===sf.x&&h.y===sf.y;sn.unshift(h);if(eat){sFood()}else sn.pop();sDraw()}
+function sFood(){sCnt++;$('sSc').textContent=nf(sCnt);count('game');vib(10);placeFood()}
+function sDraw(){const c=$('snk');if(!c)return;const g=c.getContext('2d'),cs=c.width/N,o=S.g.snk;g.clearRect(0,0,c.width,c.height);
+g.strokeStyle='rgba(0,0,0,.07)';for(let i=0;i<=N;i++){g.beginPath();g.moveTo(i*cs,0);g.lineTo(i*cs,c.height);g.moveTo(0,i*cs);g.lineTo(c.width,i*cs);g.stroke()}
+sn.forEach((s,i)=>{g.fillStyle=o.color;g.globalAlpha=i?0.85:1;g.beginPath();g.roundRect(s.x*cs+1,s.y*cs+1,cs-2,cs-2,i?7:10);g.fill();if(!i){g.globalAlpha=1;g.fillStyle='#fff';g.beginPath();g.arc(s.x*cs+cs*.35,s.y*cs+cs*.4,2.5,0,7);g.arc(s.x*cs+cs*.65,s.y*cs+cs*.4,2.5,0,7);g.fill()}});g.globalAlpha=1;
+if(sf){g.fillStyle=GT[o.theme]?GT[o.theme][2]:'#FF7A00';g.beginPath();g.arc(sf.x*cs+cs/2,sf.y*cs+cs/2,cs*.62,0,7);g.fill();g.fillStyle='#fff';g.font='bold 10px "Noto Sans Devanagari",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(mHi().slice(0,5),sf.x*cs+cs/2,sf.y*cs+cs/2)}}
+document.addEventListener('keydown',e=>{if(cur==='chant'&&(e.key===' '||e.key==='Enter')&&!e.target.closest('input,select,button,textarea')){e.preventDefault();if(!e.repeat)count('arena');return}
+if(cur!=='snakeg')return;const m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];if(m){e.preventDefault();sDir(...m)}else if(e.key===' '){e.preventDefault();sPause()}});
+let tx=null,ty=null,moved=false;
+document.addEventListener('pointerdown',e=>{if(e.target.id==='snk'){tx=e.clientX;ty=e.clientY;moved=false}});
+document.addEventListener('pointermove',e=>{if(tx==null)return;const dx=e.clientX-tx,dy=e.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>22){moved=true;Math.abs(dx)>Math.abs(dy)?sDir(Math.sign(dx),0):sDir(0,Math.sign(dy));tx=e.clientX;ty=e.clientY}});
+document.addEventListener('pointerup',e=>{if(tx!=null&&!moved&&e.target.id==='snk'&&sf){const r=e.target.getBoundingClientRect(),cs=r.width/N,px=(e.clientX-r.left)/cs,py=(e.clientY-r.top)/cs;const dx=Math.min(Math.abs(px-(sf.x+.5)),N-Math.abs(px-(sf.x+.5))),dy=Math.min(Math.abs(py-(sf.y+.5)),N-Math.abs(py-(sf.y+.5)));if(Math.hypot(dx,dy)<=1.6){sFood();sDraw()}}tx=null});
+/* shell */
+let cur='chant';
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){let v=location.hash.slice(1)||'chant';if(!V[v])v='chant';leave();cur=v;render()}
+function leave(){bubStop();snkStop();clearInterval(aI);aI=null;if(wl){try{wl.release()}catch(e){}wl=null}if(document.fullscreenElement){const a=$('arena');if(a)a.dataset.keep='0';document.exitFullscreen().catch(()=>{})}}
+function render(){applyTheme();$('appN').textContent=t('app');$('langB').textContent=S.lang==='hi'?'EN':'हिं';
+const act=cur;$('tnav').innerHTML=NAVV.map(n=>`<button class="${act===n[0]?'on':''}" onclick="go('${n[0]}')">${t(n[1])}</button>`).join('')+`<button onclick="go('settings')" class="${act==='settings'?'on':''}">${t('settings')}</button>`;
+$('bnav').innerHTML=NAVV.map(n=>`<button class="${act===n[0]||(n[0]==='game'&&(act==='bubble'||act==='snakeg'))?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${t(n[1])}</button>`).join('')+`<button onclick="toggleMenu(event)"><span>⋯</span>${t('more')}</button>`;
+$('menu').innerHTML=MORE.map(k=>`<button data-go="${k}">${t(k)}</button>`).join('');
+$('foot').innerHTML=['about','contact','privacy','terms','refund'].map(k=>`<a onclick="go('${k}')">${t(k)}</a>`).join('·');
+$('main').innerHTML=`<section class="view on">${V[cur]()}</section>`;
+if(cur==='chant'){const tz=$('tapZone');tz.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();count('arena')});const a=$('arena');a.addEventListener('keydown',e=>{});updateCounter();autoSet();if(S.wake)wakeSet()}
+if(cur==='library'){$('qIn').addEventListener('input',e=>{q=e.target.value;libFill()});libFill()}
+if(cur==='bubble')bubStart();if(cur==='snakeg')snkStart();
+if(S.timer.run)tmLoop();tmDraw();}
+function toggleMenu(e){e.stopPropagation();$('menu').classList.toggle('on')}
+$('menuB').onclick=toggleMenu;
+$('menu').onclick=e=>{const b=e.target.closest('button');if(b){$('menu').classList.remove('on');go(b.dataset.go)}};
+document.addEventListener('click',()=>$('menu').classList.remove('on'));
+addEventListener('hashchange',route);
+load().then(()=>{persist();route();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()});
+</script></body></html>
